@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Mapped, mapped_column
-from db import Base
+from database.db import Base
 from typing import Annotated
 
 int_pk = Annotated[int, mapped_column(primary_key=True)]

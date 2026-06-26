@@ -1,10 +1,10 @@
 from fastapi import FastAPI, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-from db import get_session
-from models import ScheduleModel
-from schema import ScheduleSchema, ScheduleIDSchema
-from service import serv_create_schedule, get_next_takings
+from database.db import get_session
+from database.models import ScheduleModel
+from src.schema import ScheduleSchema, ScheduleIDSchema
+from src.service import serv_create_schedule, get_next_takings
 
 app = FastAPI()
 
@@ -15,7 +15,7 @@ app = FastAPI()
 async def create_schedule(
         data: ScheduleSchema,
         db_session: AsyncSession = Depends(get_session)
-) -> dict:
+):
     schedule = ScheduleModel(**data.model_dump())
     db_session.add(schedule)
     await db_session.commit()
